@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EMS.API/EMS.API.csproj" />
+    <Project Path="src/EMS.Core/EMS.Core.csproj" />
+    <Project Path="src/EMS.Infrastructure/EMS.Infrastructure.csproj" />
+    <Project Path="src/EMS.Shared/EMS.Shared.csproj" />
+    <Project Path="src/EMS.Web/EMS.Web.csproj" />
+  </Folder>
+</Solution>
