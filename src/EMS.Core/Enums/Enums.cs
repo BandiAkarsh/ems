@@ -13,3 +13,13 @@ public enum LeaveStatus
     Approved = 2,
     Rejected = 3
 }
+
+public enum LeaveType
+{
+    Default = 0,
+    Annual = 1,
+    Sick = 2,
+    Personal = 3,
+    Maternity = 4,
+    Paternity = 5
+}

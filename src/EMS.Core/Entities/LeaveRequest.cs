@@ -30,6 +30,8 @@ public class LeaveRequest
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    public DateTime? UpdatedAt { get; set; }
+
     // Foreign Keys
     public int EmployeeId { get; set; }
     public int? ApprovedById { get; set; }
@@ -44,13 +46,4 @@ public class LeaveRequest
     // Computed
     [NotMapped]
     public int TotalDays => (EndDate - StartDate).Days + 1;
-}
-
-public enum LeaveType
-{
-    Annual = 1,
-    Sick = 2,
-    Personal = 3,
-    Maternity = 4,
-    Paternity = 5
 }

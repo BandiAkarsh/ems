@@ -25,6 +25,8 @@ public class Attendance
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    public DateTime? UpdatedAt { get; set; }
+
     // Foreign Keys
     public int EmployeeId { get; set; }
 

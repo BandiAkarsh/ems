@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using EMS.Core.Enums;
 
 namespace EMS.Core.Entities;
@@ -29,6 +30,10 @@ public class User
 
     public DateTime? UpdatedAt { get; set; }
 
+    // Foreign Key
+    public int? EmployeeId { get; set; }
+
     // Navigation Properties
+    [ForeignKey("EmployeeId")]
     public virtual Employee? Employee { get; set; }
 }
