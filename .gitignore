@@ -1,0 +1,32 @@
+# Build outputs
+bin/
+obj/
+.vs/
+*.log
+*~
+
+# IDE
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Packages
+*.nupkg
+packages/
+
+# Test results
+TestResults/
+coverage/
+
+# SQL Server
+*.mdf
+*.ldf
+
+# Environment
+.env
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
