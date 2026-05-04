@@ -1,16 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using EMS.Core.Entities;
 using EMS.Core.Enums;
+using EMS.Core.Interfaces.Repositories;
 using EMS.Infrastructure.Data;
 
 namespace EMS.Infrastructure.Repositories;
-
-public interface ILeaveRequestRepository : IRepository<LeaveRequest>
-{
-    Task<IEnumerable<LeaveRequest>> GetByEmployeeAsync(int employeeId);
-    Task<IEnumerable<LeaveRequest>> GetPendingAsync();
-    Task<LeaveRequest?> GetWithDetailsAsync(int id);
-}
 
 public class LeaveRequestRepository : Repository<LeaveRequest>, ILeaveRequestRepository
 {

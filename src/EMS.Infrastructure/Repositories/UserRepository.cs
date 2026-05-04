@@ -1,14 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using EMS.Core.Entities;
+using EMS.Core.Interfaces.Repositories;
 using EMS.Infrastructure.Data;
 
 namespace EMS.Infrastructure.Repositories;
-
-public interface IUserRepository : IRepository<User>
-{
-    Task<User?> GetByUsernameAsync(string username);
-    Task<User?> GetWithEmployeeAsync(int id);
-}
 
 public class UserRepository : Repository<User>, IUserRepository
 {

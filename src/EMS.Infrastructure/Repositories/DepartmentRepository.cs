@@ -1,13 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using EMS.Core.Entities;
+using EMS.Core.Interfaces.Repositories;
 using EMS.Infrastructure.Data;
 
 namespace EMS.Infrastructure.Repositories;
-
-public interface IDepartmentRepository : IRepository<Department>
-{
-    Task<Department?> GetWithEmployeesAsync(int id);
-}
 
 public class DepartmentRepository : Repository<Department>, IDepartmentRepository
 {

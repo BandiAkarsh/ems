@@ -12,35 +12,39 @@ public interface IRepository<T> where T : class
     Task DeleteAsync(T entity);
     Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate);
     Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate);
+    Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null);
 }
 
 public interface IEmployeeRepository : IRepository<Employee>
 {
-    Task<Employee?> GetByIdWithDetailsAsync(int id);
+    Task<Employee?> GetByEmailAsync(string email);
     Task<IEnumerable<Employee>> GetByDepartmentAsync(int departmentId);
     Task<IEnumerable<Employee>> GetManagersAsync();
+    Task<IEnumerable<Employee>> GetSubordinatesAsync(int managerId);
+    Task<Employee?> GetWithDepartmentAsync(int id);
 }
 
 public interface IDepartmentRepository : IRepository<Department>
 {
-    Task<Department?> GetByIdWithEmployeesAsync(int id);
+    Task<Department?> GetWithEmployeesAsync(int id);
 }
 
 public interface IUserRepository : IRepository<User>
 {
     Task<User?> GetByUsernameAsync(string username);
-    Task<User?> GetByEmailAsync(string email);
+    Task<User?> GetWithEmployeeAsync(int id);
 }
 
 public interface ILeaveRequestRepository : IRepository<LeaveRequest>
 {
     Task<IEnumerable<LeaveRequest>> GetByEmployeeAsync(int employeeId);
     Task<IEnumerable<LeaveRequest>> GetPendingAsync();
+    Task<LeaveRequest?> GetWithDetailsAsync(int id);
 }
 
 public interface IAttendanceRepository : IRepository<Attendance>
 {
     Task<IEnumerable<Attendance>> GetByEmployeeAsync(int employeeId);
-    Task<IEnumerable<Attendance>> GetByDateAsync(DateTime date);
-    Task<Attendance?> GetTodayAttendanceAsync(int employeeId);
+    Task<Attendance?> GetByDateAsync(int employeeId, DateTime date);
+    Task<IEnumerable<Attendance>> GetMonthlyAttendanceAsync(int employeeId, int year, int month);
 }

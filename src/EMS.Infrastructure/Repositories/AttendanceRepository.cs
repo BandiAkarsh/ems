@@ -1,15 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using EMS.Core.Entities;
+using EMS.Core.Interfaces.Repositories;
 using EMS.Infrastructure.Data;
 
 namespace EMS.Infrastructure.Repositories;
-
-public interface IAttendanceRepository : IRepository<Attendance>
-{
-    Task<IEnumerable<Attendance>> GetByEmployeeAsync(int employeeId);
-    Task<Attendance?> GetByDateAsync(int employeeId, DateTime date);
-    Task<IEnumerable<Attendance>> GetMonthlyAttendanceAsync(int employeeId, int year, int month);
-}
 
 public class AttendanceRepository : Repository<Attendance>, IAttendanceRepository
 {
