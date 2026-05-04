@@ -106,7 +106,8 @@ using (var scope = app.Services.CreateScope())
     try
     {
         dbContext.Database.EnsureCreated();
-        Log.Information("Database connected and ensured created");
+        await EMS.Infrastructure.SeedData.SeedData.SeedAsync(dbContext);
+        Log.Information("Database connected and seed data applied");
     }
     catch (Exception ex)
     {

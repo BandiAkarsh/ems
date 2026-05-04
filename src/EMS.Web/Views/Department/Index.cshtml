@@ -1,0 +1,52 @@
+@model IEnumerable<EMS.Core.DTOs.DepartmentDto>
+@{
+    ViewData["Title"] = "Departments";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Departments</h4>
+                    <a asp-action="Create" class="btn btn-primary">Add Department</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Employees</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var dept in Model)
+                                {
+                                    <tr>
+                                        <td>@dept.Name</td>
+                                        <td>@dept.Description</td>
+                                        <td>@dept.EmployeeCount</td>
+                                        <td>
+                                            <span class="badge bg-@(dept.IsActive ? "success" : "danger")">
+                                                @(dept.IsActive ? "Active" : "Inactive")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@dept.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                            <a asp-action="Delete" asp-route-id="@dept.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
