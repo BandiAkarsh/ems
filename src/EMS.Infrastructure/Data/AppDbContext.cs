@@ -19,10 +19,6 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Global query filter for soft delete
-        modelBuilder.Entity<Employee>().HasQueryFilter(e => !e.IsDeleted);
-        modelBuilder.Entity<Department>().HasQueryFilter(d => d.IsActive);
-
         // Employee configurations
         modelBuilder.Entity<Employee>(entity =>
         {

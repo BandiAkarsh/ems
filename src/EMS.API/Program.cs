@@ -28,10 +28,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog();
 
-// Add services to the container
+// Add services
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 // Configure JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "YourSuperSecretKeyForJwtTokenGeneration2026!";
@@ -60,9 +58,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
     });
 });
 
@@ -70,7 +66,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Register Repositories - use Core interfaces
+// Register Repositories
 builder.Services.AddScoped(typeof(EMS.Core.Interfaces.Repositories.IRepository<>), typeof(EMS.Infrastructure.Repositories.Repository<>));
 builder.Services.AddScoped<EMS.Core.Interfaces.Repositories.IEmployeeRepository, EMS.Infrastructure.Repositories.EmployeeRepository>();
 builder.Services.AddScoped<EMS.Core.Interfaces.Repositories.IDepartmentRepository, EMS.Infrastructure.Repositories.DepartmentRepository>();
@@ -87,27 +83,23 @@ builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline
-app.UseSwagger();
-app.UseSwaggerUI();
-
-app.UseSerilogRequestLogging();
 app.UseCors("AllowAll");
-
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
-// Apply pending migrations on startup
+// Seed data
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
     {
+        // Drop and recreate for demo purposes
+        dbContext.Database.EnsureDeleted();
         dbContext.Database.EnsureCreated();
         await EMS.Infrastructure.SeedData.SeedData.SeedAsync(dbContext);
-        Log.Information("Database connected and seed data applied");
+        Log.Information("Database recreated and seed data applied");
     }
     catch (Exception ex)
     {
@@ -115,4 +107,5 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-app.Run();
+Log.Information("Starting EMS API on http://localhost:5000");
+app.Run("http://localhost:5000");

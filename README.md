@@ -14,7 +14,7 @@ A production-ready ASP.NET Core 10 MVC + Web API with Clean Architecture for HR 
 
 ## Technology Stack
 
-- .NET 10
+- .NET 10 SDK (with ASP.NET Core Runtime)
 - ASP.NET Core MVC + Web API
 - Entity Framework Core 10 (SQL Server)
 - JWT Bearer Authentication
