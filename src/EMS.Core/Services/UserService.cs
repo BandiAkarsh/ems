@@ -126,13 +126,7 @@ public class UserService : IUserService
 
     private string GenerateToken(User user)
     {
-        var jwtKey = Environment.GetEnvironmentVariable("JWT_KEY") 
-            ?? _configuration["Jwt:Key"];
-        
-        if (string.IsNullOrEmpty(jwtKey))
-            throw new InvalidOperationException("JWT_KEY environment variable is required");
-        
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var claims = new[]

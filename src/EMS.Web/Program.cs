@@ -1,23 +1,16 @@
 using System.Text;
-using System.Text.Json;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using Serilog.Events;
-using EMS.Core.DTOs;
 using EMS.Core.Interfaces.Repositories;
 using EMS.Core.Interfaces.Services;
 using EMS.Core.Services;
-using EMS.Core.Validators;
 using EMS.Infrastructure;
 using EMS.Infrastructure.Data;
 using EMS.Infrastructure.Repositories;
 using EMS.Infrastructure.SeedData;
-
-// Load .env file for development
-DotNetEnv.Env.Load();
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Debug()
@@ -50,18 +43,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Account/Login";
         options.AccessDeniedPath = "/Account/AccessDenied";
         options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = Microsoft.AspNetCore.Http.CookieSecurePolicy.SameAsRequest;
-        options.Cookie.SameSite = Microsoft.AspNetCore.Http.SameSiteMode.Strict;
     });
-
-// Add Antiforgery token
-builder.Services.AddAntiforgery(options =>
-{
-    options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = Microsoft.AspNetCore.Http.CookieSecurePolicy.SameAsRequest;
-    options.FormFieldName = "__RequestVerificationToken";
-});
 
 // Register Repositories
 builder.Services.AddScoped(typeof(EMS.Core.Interfaces.Repositories.IRepository<>), typeof(EMS.Infrastructure.Repositories.Repository<>));
@@ -79,16 +61,6 @@ builder.Services.AddScoped<ILeaveRequestService, LeaveRequestService>();
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 
 var app = builder.Build();
-
-// Security headers middleware
-app.Use(async (context, next) =>
-{
-    context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
-    context.Response.Headers.Add("X-Frame-Options", "DENY");
-    context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
-    context.Response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin");
-    await next();
-});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -44,26 +44,10 @@ public static class SeedData
             {
                 var adminEmployee = await context.Employees.FirstOrDefaultAsync(e => e.FirstName == "Akarsh");
 
-                // Get default password from environment variable or generate a secure one
-                // ENV: ADMIN_PASSWORD - if not set, generates random and logs it
-                var defaultPassword = Environment.GetEnvironmentVariable("ADMIN_PASSWORD");
-                
-                if (string.IsNullOrEmpty(defaultPassword))
-                {
-                    // Generate secure random password for first-time setup
-                    var random = new Random();
-                    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%^&*";
-                    defaultPassword = new string(Enumerable.Repeat(chars, 16).Select(s => s[random.Next(s.Length)]).ToArray());
-                    
-                    // Log the generated password (only once during seed)
-                    Console.WriteLine($"[SEED] Generated default admin password: {defaultPassword}");
-                    Console.WriteLine("[SEED] IMPORTANT: Change this password after first login!");
-                }
-
                 var adminUser = new User
                 {
                     Username = "admin",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(defaultPassword, BCrypt.Net.BCrypt.GenerateSalt(12)),
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123", BCrypt.Net.BCrypt.GenerateSalt(12)),
                     Email = "admin@ems.com",
                     Role = UserRole.Admin,
                     EmployeeId = adminEmployee?.Id,

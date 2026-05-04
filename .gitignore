@@ -2,7 +2,6 @@
 bin/
 obj/
 .vs/
-*.log
 *~
 
 # IDE
@@ -13,13 +12,12 @@ obj/
 
 # Packages
 *.nupkg
-packages/
 
 # Test results
 TestResults/
 coverage/
 
-# SQL Server
+# SQL Server localdb
 *.mdf
 *.ldf
 

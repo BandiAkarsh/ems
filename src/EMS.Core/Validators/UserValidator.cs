@@ -1,7 +1,6 @@
 using EMS.Core.DTOs;
 using EMS.Core.Enums;
 using FluentValidation;
-using System.Text.RegularExpressions;
 
 namespace EMS.Core.Validators;
 
@@ -16,16 +15,7 @@ public class CreateUserValidator : AbstractValidator<CreateUserDto>
 
         RuleFor(x => x.Password)
             .NotEmpty().WithMessage("Password is required")
-            .MinimumLength(8).WithMessage("Password must be at least 8 characters")
-            .MaximumLength(100).WithMessage("Password cannot exceed 100 characters")
-            .Must(password => Regex.IsMatch(password, @"[A-Z]"))
-            .WithMessage("Password must contain at least one uppercase letter")
-            .Must(password => Regex.IsMatch(password, @"[a-z]"))
-            .WithMessage("Password must contain at least one lowercase letter")
-            .Must(password => Regex.IsMatch(password, @"[0-9]"))
-            .WithMessage("Password must contain at least one number")
-            .Must(password => Regex.IsMatch(password, @"[!@#$%^&*(),.?"":{}|<>]"))
-            .WithMessage("Password must contain at least one special character (!@#$%^&*()_+)");
+            .MinimumLength(6).WithMessage("Password must be at least 6 characters");
 
         RuleFor(x => x.Email)
             .NotEmpty().WithMessage("Email is required")
