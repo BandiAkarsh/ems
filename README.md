@@ -118,6 +118,15 @@ dotnet publish src/EMS.API -c Release -o ./publish/api
 dotnet publish src/EMS.Web -c Release -o ./publish/web
 ```
 
+## Documentation
+
+For detailed documentation, see the [docs](./docs) folder:
+
+- [SETUP.md](./docs/SETUP.md) - Detailed setup instructions
+- [API.md](./docs/API.md) - Complete API endpoint reference
+- [ENTITIES.md](./docs/ENTITIES.md) - Entity model documentation
+- [SERVICES.md](./docs/SERVICES.md) - Business logic documentation
+
 ## License
 
 MIT
